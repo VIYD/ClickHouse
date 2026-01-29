@@ -55,6 +55,8 @@ SET(VERSION_STRING {string})
             "patch": versions["patch"],
             "revision": versions["revision"],
             "githash": versions["githash"],
+            "tweak": versions["tweak"],
+            "flavour": versions["flavour"],
             "describe": versions["describe"],
             "string": versions["string"],
         }
