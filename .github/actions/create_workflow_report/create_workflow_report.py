@@ -427,7 +427,7 @@ def get_new_fails_this_pr(
 
 def get_workflow_config() -> dict:
     with open("./ci/tmp/workflow_status.json", "r") as f:
-        return json.load(json.load(f)["config_workflow"]["outputs"]["data"])
+        return json.loads(json.load(f)["config_workflow"]["outputs"]["data"])
 
 
 def get_cached_job(job_name: str) -> dict:

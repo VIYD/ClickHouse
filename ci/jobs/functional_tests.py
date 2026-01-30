@@ -449,7 +449,7 @@ def main():
         run_sets_cnt = rerun_count if is_targeted_check else 1
         rerun_count = 1 if is_targeted_check else rerun_count
 
-        ft_res_processor = FTResultsProcessor(wd=temp_dir)
+        ft_res_processor = FTResultsProcessor(wd=temp_dir, test_options=test_options)
 
         # Track collected test results across multiple runs (only used when run_sets_cnt > 1)
         collected_test_results = []
@@ -535,7 +535,9 @@ def main():
                 )
             )
         elif failed_tests:
-            ft_res_processor = FTResultsProcessor(wd=temp_dir)
+            ft_res_processor = FTResultsProcessor(
+                wd=temp_dir, test_options=test_options
+            )
             run_tests(
                 batch_num=0,
                 batch_total=0,

@@ -1,5 +1,5 @@
 # rebuild in #33610
-# docker build -t clickhouse/stress-test .
+# docker build -t altinityinfra/stress-test .
 ARG FROM_TAG=latest
 FROM altinityinfra/stateless-test:$FROM_TAG
 
