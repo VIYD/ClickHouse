@@ -427,6 +427,14 @@ def get_new_fails_this_pr(
 
 @lru_cache
 def get_workflow_config() -> dict:
+
+    # 25.12+
+    if os.path.exists("./ci/tmp/workflow_status.json"):
+        with open("./ci/tmp/workflow_status.json", "r") as f:
+            return json.loads(json.load(f)["config_workflow"]["outputs"]["data"])[
+                "workflow_config"
+            ]
+
     workflow_config_files = glob("./ci/tmp/workflow_config*.json")
     if len(workflow_config_files) == 0:
         raise Exception("No workflow config file found")
