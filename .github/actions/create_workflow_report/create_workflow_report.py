@@ -425,20 +425,14 @@ def get_new_fails_this_pr(
     return new_fails_df
 
 
-@lru_cache
-def get_workflow_config() -> dict:
-    workflow_config_files = glob("./ci/tmp/workflow_config*.json")
-    if len(workflow_config_files) == 0:
-        raise Exception("No workflow config file found")
-    if len(workflow_config_files) > 1:
-        raise Exception("Multiple workflow config files found")
-    with open(workflow_config_files[0], "r") as f:
+def get_workflow_jobs_statuses() -> dict:
+    with open("./ci/tmp/workflow_status.json", "r") as f:
         return json.load(f)
 
 
 def get_cached_job(job_name: str) -> dict:
-    workflow_config = get_workflow_config()
-    return workflow_config["cache_jobs"].get(job_name, {})
+    workflow_jobs_statuses = get_workflow_jobs_statuses()
+    return workflow_jobs_statuses["cache_jobs"].get(job_name, {})
 
 
 def get_cves(pr_number, commit_sha, branch):

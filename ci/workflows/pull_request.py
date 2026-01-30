@@ -41,7 +41,7 @@ workflow = Workflow.Config(
         # JobConfigs.docs_job, # NOTE (strtgbb): we don't build docs
         JobConfigs.fast_test,
         # *JobConfigs.tidy_build_arm_jobs, # NOTE (strtgbb): we don't run tidy build jobs
-        *JobConfigs.build_jobs,
+        *[job.set_dependency(STYLE_AND_FAST_TESTS) for job in JobConfigs.build_jobs],
         *[
             job.set_dependency(STYLE_AND_FAST_TESTS)
             for job in JobConfigs.extra_validation_build_jobs
