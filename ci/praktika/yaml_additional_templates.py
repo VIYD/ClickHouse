@@ -72,7 +72,7 @@ class AltinityWorkflowTemplates:
       arch: release
       build_sha: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
       timeout_minutes: 300
-      workflow_config: ${{ needs.config_workflow.outputs.data }}
+      workflow_config: ${{ needs.config_workflow.outputs.data.workflow_config }}
   RegressionTestsAarch64:
     needs: [config_workflow, build_arm_binary]
     if: ${{ !failure() && !cancelled() && !contains(fromJson(needs.config_workflow.outputs.data).custom_data.ci_exclude_tags, 'regression') && !contains(fromJson(needs.config_workflow.outputs.data).custom_data.ci_exclude_tags, 'aarch64')}}
@@ -84,7 +84,7 @@ class AltinityWorkflowTemplates:
       arch: aarch64
       build_sha: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
       timeout_minutes: 300
-      workflow_config: ${{ needs.config_workflow.outputs.data }}
+      workflow_config: ${{ needs.config_workflow.outputs.data.workflow_config }}
 """,
         "SignRelease": r"""
   SignRelease:
@@ -121,7 +121,7 @@ class AltinityWorkflowTemplates:
         if: ${{ !cancelled() }}
         uses: ./.github/actions/create_workflow_report
         with:
-          workflow_config: ${{ needs.config_workflow.outputs.data }}
+          workflow_config: ${{ needs.config_workflow.outputs.data.workflow_config }}
           final: true
 """,
         "SourceUpload": r"""

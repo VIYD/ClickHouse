@@ -5,6 +5,9 @@ from ci.defs.defs import ArtifactNames, BuildTypes, JobNames, RunnerLabels
 
 LIMITED_MEM = Utils.physical_memory() - 2 * 1024**3
 
+# NOTE (strtgbb): We use ZRAM, so it's okay to use more memory than is physically available
+LIMITED_MEM = LIMITED_MEM * 2
+
 BINARY_DOCKER_COMMAND = (
     "altinityinfra/binary-builder+--network=host+"
     f"--memory={Utils.physical_memory() * 95 // 100}+"
