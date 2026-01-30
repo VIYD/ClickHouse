@@ -425,14 +425,14 @@ def get_new_fails_this_pr(
     return new_fails_df
 
 
-def get_workflow_jobs_statuses() -> dict:
+def get_workflow_config() -> dict:
     with open("./ci/tmp/workflow_status.json", "r") as f:
-        return json.load(f)
+        return json.load(json.load(f)["config_workflow"]["outputs"]["data"])
 
 
 def get_cached_job(job_name: str) -> dict:
-    workflow_jobs_statuses = get_workflow_jobs_statuses()
-    return workflow_jobs_statuses["cache_jobs"].get(job_name, {})
+    workflow_config = get_workflow_config()
+    return workflow_config["cache_jobs"].get(job_name, {})
 
 
 def get_cves(pr_number, commit_sha, branch):
