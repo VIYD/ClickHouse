@@ -432,6 +432,7 @@ def get_workflow_config() -> dict:
 
 def get_cached_job(job_name: str) -> dict:
     workflow_config = get_workflow_config()
+    print(workflow_config.keys())
     return workflow_config["cache_jobs"].get(job_name, {})
 
 
