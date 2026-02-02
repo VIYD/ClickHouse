@@ -252,7 +252,6 @@ class FTResultsProcessor:
                         broken += 1
                         failed -= 1
                         test_results_[-1].set_status(Result.StatusExtended.BROKEN)
-                        test_results_[-1].set_label(Result.Label.BROKEN)
                         test_results_[-1].info += "\nMarked as broken: " + broken_message
 
             except Exception as e:
